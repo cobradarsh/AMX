@@ -7,3 +7,4 @@ Maintainer: me
 Author: me
 Section: Tweaks
 Depends: mobilesubstrate, net.limneos.answeringmachinex-rootless
+Icon: https://raw.githubusercontent.com/cobradarsh/AMX/main/icon.png
