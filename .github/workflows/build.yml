@@ -56,6 +56,21 @@ jobs:
           path: src/packages/*_iphoneos-arm64e.deb
           if-no-files-found: warn
 
+      # Every build of main is published as the Release for its version, so the
+      # Releases page (and the Sileo repo built from it) never lags behind.
+      - name: Read package version
+        id: version
+        working-directory: src
+        run: echo "version=$(awk '/^Version:/ {print $2; exit}' control)" >> "$GITHUB_OUTPUT"
+
+      - name: Publish this version as a Release (main)
+        if: github.ref == 'refs/heads/main'
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v${{ steps.version.outputs.version }}
+          target_commitish: ${{ github.sha }}
+          files: src/packages/*.deb
+
       - name: Attach .deb to Release (on tag)
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2
